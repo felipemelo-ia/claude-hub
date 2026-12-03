@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Claude Hub</title>
+  <link rel="stylesheet" href="island.css" />
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div id="island" class="is-hidden" data-mode="compact">
+
+    <!-- MINIMIZADA -->
+    <section class="layer" id="l-mini" title="Clique para abrir · arraste para mover"><svg viewBox="0 0 24 24"><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6M5.3 5.3l4.2 4.2M14.5 14.5l4.2 4.2M18.7 5.3l-4.2 4.2M9.5 14.5l-4.2 4.2"/></svg><i id="mi-dot"></i></section>
+
+    <!-- COMPACTA -->
+    <section class="layer" id="l-compact">
+      <div class="c-left">
+        <span class="spark" id="c-spark"><svg viewBox="0 0 24 24"><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6M5.3 5.3l4.2 4.2M14.5 14.5l4.2 4.2M18.7 5.3l-4.2 4.2M9.5 14.5l-4.2 4.2"/></svg></span>
+        <span class="c-label" id="c-label">Claude</span>
+      </div>
+      <div class="c-right">
+        <span class="eq" id="c-eq"><i></i><i></i><i></i><i></i></span>
+        <span class="c-item" id="c-i-cpu"><span class="c-tag">CPU</span><span class="ring" id="c-ring"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="trk"/><circle cx="10" cy="10" r="7.5" class="val" id="c-ring-val"/></svg></span><span class="c-num" id="c-cpu">–</span></span>
+        <span class="c-item" id="c-i-ram"><span class="c-tag">RAM</span><span class="c-num" id="c-ram">–</span></span>
+        <span class="c-item" id="c-i-usage"><span class="c-tag">USO</span><span class="c-num" id="c-usage">–</span></span>
+        <span class="c-item" id="c-i-clock"><span class="c-num" id="c-clock">–</span></span>
+      </div>
+    </section>
+
+    <!-- ESPIADA (mouse em cima) -->
+    <section class="layer" id="l-peek">
+      <div class="peek-grid">
+        <div class="mini" data-k="cpu"><b>CPU</b><span class="v">–</span><i class="bar"><u></u></i></div>
+        <div class="mini" data-k="ram"><b>RAM</b><span class="v">–</span><i class="bar"><u></u></i></div>
+        <div class="mini" data-k="gpu"><b>GPU</b><span class="v">–</span><i class="bar"><u></u></i></div>
+        <div class="mini" data-k="net"><b>REDE</b><span class="v">–</span><i class="bar"><u></u></i></div>
+      </div>
+      <div class="peek-foot">
+        <span class="pf-claude" id="p-claude">Nenhuma sessão</span>
+        <span class="pf-usage"><span id="p-usage-lbl">Uso 5h</span><i class="bar wide"><u id="p-usage-bar"></u></i><span id="p-usage-val">–</span></span>
+      </div>
+    </section>
+
+    <!-- EXPANDIDA -->
+    <section class="layer" id="l-full">
+      <header class="f-head">
+        <nav class="tabs" id="tabs">
+          <i class="tab-ink" id="tab-ink"></i>
+          <button data-tab="sys" class="on">Sistema</button>
+          <button data-tab="claude">Claude</button>
+          <button data-tab="usage">Uso</button>
+          <button data-tab="widgets">Widgets</button>
+        </nav>
+        <div class="f-actions">
+          <button class="icon-btn" id="btn-style" title="Personalizar"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.3-1.2-1.4-1.2-2.5 0-.9.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.6-4-8.2-9-8.2z"/><circle cx="7.8" cy="11" r="1"/><circle cx="11" cy="7.4" r="1"/><circle cx="15.4" cy="8" r="1"/></svg></button>
+          <button class="icon-btn" id="btn-mini" title="Minimizar (Ctrl+Alt+I)"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+          <button class="icon-btn" id="btn-phone" title="Abrir no celular"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button>
+          <button class="icon-btn" id="btn-settings" title="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+        </div>
+      </header>
+
+      <div class="pane on" id="pane-sys">
+        <div class="sys-main">
+          <div class="sys-chart-head"><span class="kick">CPU</span><span class="big" id="s-cpu">–</span><span class="sub" id="s-cpuname"></span></div>
+          <canvas id="s-chart" width="560" height="200"></canvas>
+          <div class="legend"><span class="lg cpu">CPU</span><span class="lg gpu">GPU</span><span class="lg ram">RAM</span><span class="sub" id="s-uptime"></span></div>
+        </div>
+        <div class="tiles">
+          <div class="tile" id="t-ram"><b>Memória</b><span class="v">–</span><span class="s">–</span></div>
+          <div class="tile" id="t-gpu"><b>GPU</b><span class="v">–</span><span class="s">3D / vídeo</span></div>
+          <div class="tile" id="t-disk"><b>Disco C:</b><span class="v">–</span><span class="s">–</span></div>
+          <div class="tile" id="t-net"><b>Rede</b><span class="v">–</span><span class="s">–</span></div>
+          <div class="tile" id="t-bat"><b>Bateria</b><span class="v">–</span><span class="s">–</span></div>
+          <div class="tile" id="t-away"><b>Você</b><span class="v">–</span><span class="s">–</span></div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-claude">
+        <div class="cl-list" id="cl-list"></div>
+        <div class="cl-side">
+          <div class="cl-mode">
+            <b>Aprovações</b>
+            <div class="seg" id="seg-mode">
+              <button data-v="auto">Automático</button><button data-v="always">Sempre aqui</button><button data-v="notify">Só avisar</button>
+            </div>
+            <p class="hint" id="mode-hint"></p>
+            <label class="switch"><input type="checkbox" id="sw-away" /><span></span>Estou longe do PC</label>
+          </div>
+          <div class="cl-notices" id="cl-notices"></div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-usage">
+        <div class="u-ring">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="val" id="u-ring-val"/></svg>
+          <div class="u-ring-txt"><span class="big" id="u-pct">–</span><span class="sub" id="u-src">limite de 5 h</span></div>
+        </div>
+        <div class="u-info">
+          <div class="u-row"><b>Renova</b><span id="u-reset">–</span></div>
+          <div class="u-row"><b>No ritmo atual</b><span id="u-proj">–</span></div>
+          <div class="u-row"><b>Semana</b><span id="u-week">–</span></div>
+          <div class="u-row"><b>Modelo</b><span id="u-model">–</span></div>
+          <div class="u-days" id="u-days"></div>
+          <p class="hint" id="u-note"></p>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-widgets">
+        <div class="card music" id="w-music">
+          <div class="art" id="m-art"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></div>
+          <div class="m-meta">
+            <span class="m-title" id="m-title">Nada tocando</span>
+            <span class="m-artist" id="m-artist">Abra o Spotify, YouTube ou outro player</span>
+            <div class="m-prog"><i class="bar wide"><u id="m-bar"></u></i><span id="m-time"></span></div>
+            <div class="m-ctl">
+              <button class="icon-btn" data-media="prev" title="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+              <button class="icon-btn play" data-media="toggle" title="Tocar/pausar" id="m-play"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
+              <button class="icon-btn" data-media="next" title="Próxima"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="card weather" id="w-weather">
+          <div class="wx-now"><span class="wx-ic" id="wx-ic"></span><span class="big" id="wx-temp">–</span></div>
+          <div class="wx-meta"><span id="wx-city">–</span><span class="sub" id="wx-text"></span></div>
+          <div class="wx-today" id="wx-today"></div>
+          <div class="wx-days" id="wx-days"></div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-phone">
+        <img id="qr" alt="QR code para abrir no celular" />
+        <div class="sheet-txt">
+          <b>Abrir no celular</b>
+          <p>Celular e PC no mesmo Wi-Fi. Aponte a câmera para o código e salve a página na tela inicial.</p>
+          <code id="qr-url"></code>
+          <p class="hint">Na primeira vez, o Windows pode perguntar se o Claude Hub pode usar a rede: permita.</p>
+          <button class="txt-btn" data-close>Fechar</button>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-style">
+        <div class="set-col">
+          <b class="set-sub first">Tema</b>
+          <div class="swatches" id="st-preset"></div>
+          <b class="set-sub">Cor de destaque</b>
+          <div class="dots" id="st-accent"></div>
+          <form id="hex-form"><input id="st-hex" class="field" type="text" placeholder="#1D5BFF" maxlength="7" autocomplete="off" spellcheck="false" /><button class="txt-btn" type="submit">Usar</button></form>
+          <b class="set-sub">Transparência</b>
+          <input type="range" id="st-glass" min="0" max="40" step="2" />
+          <b class="set-sub">Cantos</b>
+          <div class="seg" data-theme="radius"><button data-v="redondo">Redondo</button><button data-v="suave">Suave</button><button data-v="reto">Reto</button></div>
+          <b class="set-sub">Tamanho</b>
+          <div class="seg" data-theme="size"><button data-v="pequena">Pequena</button><button data-v="normal">Normal</button><button data-v="grande">Grande</button></div>
+        </div>
+        <div class="set-col">
+          <b class="set-sub first">Na ilha fechada</b>
+          <div class="checks"><label class="switch"><input type="checkbox" data-c="label" /><span></span>Texto</label><label class="switch"><input type="checkbox" data-c="cpu" /><span></span>CPU</label><label class="switch"><input type="checkbox" data-c="ram" /><span></span>Memória</label><label class="switch"><input type="checkbox" data-c="usage" /><span></span>Uso do Claude</label><label class="switch"><input type="checkbox" data-c="clock" /><span></span>Relógio</label></div>
+          <b class="set-sub">Abas</b>
+          <div class="checks"><label class="switch"><input type="checkbox" data-t="sys" /><span></span>Sistema</label><label class="switch"><input type="checkbox" data-t="claude" /><span></span>Claude</label><label class="switch"><input type="checkbox" data-t="usage" /><span></span>Uso</label><label class="switch"><input type="checkbox" data-t="widgets" /><span></span>Widgets</label></div>
+          <b class="set-sub">Animação</b>
+          <div class="seg" data-theme="motion"><button data-v="fluida">Fluida</button><button data-v="rapida">Rápida</button><button data-v="calma">Calma</button></div>
+          <div class="set-foot"><button class="txt-btn" data-close>Fechar</button><button class="txt-btn" id="st-reset">Restaurar padrão</button></div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-settings">
+        <div class="set-col">
+          <label class="switch"><input type="checkbox" id="set-autostart" /><span></span>Iniciar com o Windows</label>
+          <label class="switch"><input type="checkbox" id="set-hideclosed" /><span></span>Esconder quando o Claude fecha</label>
+          <label class="switch"><input type="checkbox" id="set-fullscreen" /><span></span>Esconder em tela cheia (filmes, jogos)</label>
+          <label class="switch"><input type="checkbox" id="set-pinned" /><span></span>Sempre visível</label>
+          <label class="switch"><input type="checkbox" id="set-weather" /><span></span>Previsão do tempo</label>
+          <b class="set-sub">Ilha do iPhone</b>
+          <label class="switch"><input type="checkbox" id="pw-approvals" /><span></span>Pedidos com Permitir / Negar</label>
+          <label class="switch"><input type="checkbox" id="pw-notify" /><span></span>Avisos quando estou longe</label>
+          <label class="switch"><input type="checkbox" id="pw-status" /><span></span>Status ao vivo com o Claude</label>
+        </div>
+        <div class="set-col">
+          <b>Ilha no PC</b>
+          <div class="seg seg2" id="seg-screen"><button data-v="top">Sobre todas as janelas</button><button data-v="desktop">Só na área de trabalho</button></div>
+          <label class="switch"><input type="checkbox" id="set-hover" /><span></span>Abrir ao parar o mouse em cima</label>
+          <b>Cidade do tempo</b>
+          <form id="city-form"><input id="city" class="field" type="text" placeholder="Ex.: Curitiba" maxlength="60" autocomplete="off" /><button class="txt-btn" type="submit">Salvar</button></form>
+          <p class="hint" id="city-msg"></p>
+          <b>Chave do PushWard</b>
+          <form id="pw-form"><input id="pw-key" class="field" type="password" placeholder="hlk_…" maxlength="80" autocomplete="off" spellcheck="false" /><button class="txt-btn" type="submit">Salvar</button></form>
+          <p class="hint" id="pw-msg"></p>
+          <div class="set-foot"><button class="txt-btn" data-close>Fechar</button><button class="txt-btn" id="set-top">Voltar ao topo</button><button class="txt-btn" id="pw-test">Testar iPhone</button><button class="txt-btn danger" id="btn-quit">Sair do hub</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEDIDO DE PERMISSÃO -->
+    <section class="layer" id="l-alert">
+      <div class="al-head">
+        <span class="al-dot"></span>
+        <span class="al-title" id="al-title">Claude quer usar</span>
+        <span class="al-count" id="al-count"></span>
+      </div>
+      <pre class="al-detail" id="al-detail"></pre>
+      <div class="al-foot">
+        <button class="txt-btn" id="al-pass" title="Mostra a pergunta normal no Claude">Responder no Claude</button>
+        <div class="al-btns">
+          <button class="btn ghost" id="al-deny">Negar</button>
+          <button class="btn primary" id="al-allow">Permitir</button>
+        </div>
+      </div>
+      <i class="al-timer"><u id="al-timer"></u></i>
+    </section>
+
+    <!-- AVISO RÁPIDO -->
+    <section class="layer" id="l-toast">
+      <span class="t-ic" id="t-ic"></span>
+      <div class="t-txt"><b id="t-title"></b><span id="t-text"></span></div>
+    </section>
+  </div>
+  <script src="island.js"></script>
+</body>
+</html>

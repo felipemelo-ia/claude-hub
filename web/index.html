@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Claude Hub" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" href="icon-192.png" />
+  <title>Claude Hub</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="pill"><i></i></span>Claude Hub</div>
+    <div class="chips"><span class="chip" id="chip-away">–</span><span class="chip" id="chip-conn"><i class="dot idle"></i>Conectando</span></div>
+  </header>
+
+  <main id="app">
+    <section id="approvals"></section>
+
+    <section class="card" id="sec-files" hidden>
+      <h2>Prévias prontas</h2>
+      <div id="files"></div>
+    </section>
+
+    <section class="card" id="sec-sessions">
+      <h2>Sessões do Claude</h2>
+      <div id="sessions"></div>
+    </section>
+
+    <section class="card">
+      <h2>Computador</h2>
+      <div class="grid4" id="pc"></div>
+      <div class="rows" id="pc-rows"></div>
+    </section>
+
+    <section class="card">
+      <h2>Uso do Claude</h2>
+      <div class="usage">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="val" id="u-ring"/></svg><div class="ring-txt"><b id="u-pct">–</b><span id="u-src"></span></div></div>
+        <div class="rows" id="u-rows"></div>
+      </div>
+      <div class="days" id="u-days"></div>
+      <p class="hint" id="u-note"></p>
+    </section>
+
+    <section class="card" id="sec-music">
+      <h2>Tocando no PC</h2>
+      <div class="music">
+        <div class="art" id="m-art"></div>
+        <div class="m-meta"><b id="m-title">Nada tocando</b><span id="m-artist"></span><i class="bar"><u id="m-bar"></u></i></div>
+      </div>
+      <div class="m-ctl">
+        <button data-media="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+        <button data-media="toggle" class="play" id="m-play" aria-label="Tocar ou pausar"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
+        <button data-media="next" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+      </div>
+    </section>
+
+    <section class="card" id="sec-weather">
+      <h2 id="wx-city">Tempo</h2>
+      <div class="wx"><span class="wx-ic" id="wx-ic"></span><b id="wx-temp">–</b><span id="wx-text"></span></div>
+      <div class="wx-days" id="wx-days"></div>
+    </section>
+
+    <section class="card">
+      <h2>Atividade</h2>
+      <div id="notices"><p class="hint">Nada por enquanto.</p></div>
+    </section>
+
+    <section class="card" id="sec-iphone">
+      <h2>Ilha do iPhone</h2>
+      <p class="hint" style="margin-top:0">Pelo app PushWard (App Store, iOS 26+): no app, entre com a Apple, vá em Ajustes → Integration Key, copie a chave e cole aqui.</p>
+      <form id="pw-form"><input id="pw-key" type="password" placeholder="hlk_…" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" /><button type="submit">Salvar</button></form>
+      <label class="switch"><input type="checkbox" id="pw-approvals" /><span></span>Pedidos com Permitir / Negar</label>
+      <label class="switch"><input type="checkbox" id="pw-notify" /><span></span>Avisos quando estou longe</label>
+      <label class="switch"><input type="checkbox" id="pw-status" /><span></span>Status ao vivo quando o Claude abre</label>
+      <label class="switch"><input type="checkbox" id="pw-unlimited" /><span></span>Tenho o plano pago (sem limite)</label>
+      <p class="hint" id="pw-usage"></p>
+      <p class="hint" id="pw-msg"></p>
+      <button class="ghost-btn" id="pw-test">Testar no iPhone</button>
+    </section>
+
+    <section class="card">
+      <h2>Aparência</h2>
+      <div class="swatches" id="st-preset"></div>
+      <p class="label">Cor de destaque</p>
+      <div class="dots" id="st-accent"></div>
+      <p class="hint">Vale para a ilha no PC e para esta página.</p>
+    </section>
+
+    <section class="card">
+      <h2>Ajustes</h2>
+      <p class="label">Pedidos de permissão</p>
+      <div class="seg" id="seg-mode"><button data-v="auto">Automático</button><button data-v="always">Sempre aqui</button><button data-v="notify">Só avisar</button></div>
+      <p class="hint" id="mode-hint"></p>
+      <label class="switch"><input type="checkbox" id="sw-away" /><span></span>Estou longe do PC</label>
+      <p class="label">Ilha no PC</p>
+      <div class="seg seg2" id="seg-screen"><button data-v="top">Sobre todas as janelas</button><button data-v="desktop">Só na área de trabalho</button></div>
+      <p class="label">Cidade do tempo</p>
+      <form id="city-form"><input id="city" placeholder="Ex.: Curitiba" maxlength="60" autocomplete="off" /><button type="submit">Salvar</button></form>
+      <p class="hint" id="city-msg"></p>
+      <p class="hint">Deixe esta página aberta (ou salva na tela inicial) para receber os pedidos: o celular vibra quando o Claude pedir permissão. Tudo passa só pelo seu Wi-Fi.</p>
+    </section>
+  </main>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-card">
+      <header><b id="sheet-title"></b><button id="sheet-close" aria-label="Fechar">Fechar</button></header>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div class="unpaired" id="unpaired" hidden>
+    <span class="pill big"><i></i></span>
+    <b>Celular ainda não pareado</b>
+    <p>No PC, abra a ilha do Claude Hub, toque no ícone do celular e aponte a câmera para o QR code.</p>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

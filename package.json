@@ -1,0 +1,19 @@
+{
+  "name": "claude-hub",
+  "version": "1.0.0",
+  "description": "Ilha flutuante: monitor do PC + Claude Code, com aprovação pelo celular. 100% local.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "install-hub": "node install.js",
+    "uninstall-hub": "node install.js --remove"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  }
+}
