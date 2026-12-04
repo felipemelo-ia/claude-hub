@@ -11,7 +11,15 @@ Uma ilha flutuante no topo da tela (estilo Dynamic Island) que acompanha o seu c
 <p align="center"><img src="docs/ilha-gelo.png" width="49%" alt="Ilha aberta no tema Gelo"> <img src="docs/ilha-noite.png" width="49%" alt="Ilha aberta no tema Azul noite"></p>
 <p align="center"><img src="docs/permissao.png" width="49%" alt="Pedido de permissão do Claude na ilha"> <img src="docs/personalizar.png" width="49%" alt="Menu de personalização"></p>
 
-## Instalar
+## Instalar pelo Claude Code (mais fácil)
+Abra o Claude Code, cole a mensagem abaixo e aceite os pedidos de permissão:
+
+```
+Instala essa ilha no meu PC: https://github.com/felipemelo-ia/claude-hub
+Siga o CLAUDE.md do repositório.
+```
+
+## Instalar na mão
 Veja [INSTALAR.md](INSTALAR.md).
 
 ## Onde funciona
